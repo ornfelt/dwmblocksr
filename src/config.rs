@@ -74,14 +74,14 @@ impl Default for Config {
                 block("",                    "~/.local/bin/statusbar/sb-sysinfo cpu",        2,               15),
                 /* network: wifi/ethernet, cyan online, red offline, orange while restarting NetworkManager; clicks: details, restart, wifi menu */
                 block("",                    "~/.local/bin/statusbar/sb-network",            3,               16),
-                block("^2^\u{f0c2} ",        "~/.local/bin/statusbar/weather",               1800,            5),
-                block("^3^ \u{f2c8} ",       "~/.local/bin/statusbar/cputemp",               5,               4),
-                block("^4^ ",                "~/.local/bin/statusbar/sb-volume",             0,               10),
+                block("",                    "~/.local/bin/statusbar/weather",               1800,            5),
+                block("",                    "~/.local/bin/statusbar/cputemp",               5,               4),
+                block("",                    "~/.local/bin/statusbar/sb-volume",             0,               10),
                 /* only on a machine with a battery */
-                ifbattery(true, block("^5^ ",  "~/.local/bin/statusbar/sb-battery",          5,               3)),
-                block("^6^ \u{f017} ",       "~/.local/bin/statusbar/sb-clock",              5,               1),
+                ifbattery(true, block("",      "~/.local/bin/statusbar/sb-battery",          5,               3)),
+                block("",                    "~/.local/bin/statusbar/sb-clock",              5,               1),
             ],
-            delim: " ".to_string(),
+            delim: "  ".to_string(),
             delimlen: 5,
             r#async: true,
         }
@@ -251,13 +251,12 @@ mod tests {
         assert_eq!(c.r#async, d.r#async);
     }
 
-    /// The icons are the Nerd Font glyphs of blocks.h, byte for byte.
+    /// No block has an icon of its own: the scripts print theirs (sb-theme),
+    /// like blocks.h.
     #[test]
     fn icons_match_blocks_h() {
         let d = Config::default();
-        assert_eq!(d.blocks[6].icon.as_bytes(), b"^2^\xef\x83\x82 ");
-        assert_eq!(d.blocks[7].icon.as_bytes(), b"^3^ \xef\x8b\x88 ");
-        assert_eq!(d.blocks[10].icon.as_bytes(), b"^6^ \xef\x80\x97 ");
+        assert!(d.blocks.iter().all(|b| b.icon.is_empty()));
     }
 
     /// sb-battery only with a battery; the network block either way.
