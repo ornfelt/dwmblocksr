@@ -7,7 +7,7 @@ argument-hint: "[empty means every remaining commit within the run budget, or: s
 
 # Sync dwmblocks commits into dwmblocksr
 
-dwmblocksr (`~/Code2/Rust/dwmblocksr`, branch `master`, remote `origin` =
+dwmblocksr (`~/Code2/Rust/dwmblocksr`, branch `main`, remote `origin` =
 `https://github.com/ornfelt/dwmblocksr`) is a Rust port of the user's dwmblocks fork. The
 **source** of this sync is that dwmblocks:
 
@@ -172,7 +172,7 @@ Rules for the ledger:
 - The `Notes` column is where the real information lives: which dwmblocksr functions changed, what
   was reshaped or dropped and why, what went into `Config::default()`, the shipped and the user's
   config, and `flagged` when the row has an entry under "Flagged for dwmblocks".
-- If the ledger disagrees with dwmblocksr's `master`, **the tree wins** and the rows concerned are
+- If the ledger disagrees with dwmblocksr's `main`, **the tree wins** and the rows concerned are
   rebuilt per "Picking up the current state" in the same run.
 
 ### upstream_info.txt
@@ -189,12 +189,12 @@ It changes whenever the high-water mark moves, and is committed with the ledger.
 
 ### Picking up the current state
 
-The ledger can be rebuilt from dwmblocksr's `master` and dwmblocks' `master` - on setup, in
+The ledger can be rebuilt from dwmblocksr's `main` and dwmblocks' `master` - on setup, in
 `rebuild` mode, and whenever the ledger is missing rows, has a row for a commit not in
 `$BASE..master`, or disagrees with the code. For each dwmblocks commit after the baseline, in
 ledger order:
 
-1. **An earlier sync**: `git log --format='%h %s' --grep="^dwmblocks-commit: <full sha>" master`
+1. **An earlier sync**: `git log --format='%h %s' --grep="^dwmblocks-commit: <full sha>" main`
    finds the dwmblocksr commit that carries it. Fall back to the subject (with the program-name
    swaps of section 5) for a commit made by hand without the trailer. Found: `ported`, or
    `adapted` / `partial` with `needed` when the dwmblocksr commit clearly reshaped or left out part
@@ -379,7 +379,7 @@ housekeeping skips makes one ledger commit at the end. No attribution trailer.
 
 ### Replay
 
-`replay <dwmblocks-commit>` never rewrites a commit already in `master` (it may be pushed). For a
+`replay <dwmblocks-commit>` never rewrites a commit already in `main` (it may be pushed). For a
 ported commit, the correction - the rest of a `partial` port, a wrong translation, a fix the user
 wants after a flag - is a new dwmblocksr commit on top, named for what it does and the dwmblocks
 commit it follows up (e.g. `getcmd: <what was fixed> (follow-up to dwmblocks <short sha>)`), with
