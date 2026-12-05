@@ -1,2 +1,2 @@
 dwmblocks
-  commit 7c2db2fe9bd6cb6eae0851705ff494dbec9a5e8a
+  commit d522da6ce177bb278a86e5d0f7906425ed0f40c2

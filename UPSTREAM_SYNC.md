@@ -5,8 +5,8 @@ Maintained by the `dwmblocksr-upstream-sync` skill. A hint, not the source of tr
 Source: the user's dwmblocks fork, `~/.config/dwmblocks` `master` (<https://github.com/ornfelt/dwmblocks>).
 Baseline: `7c2db2f` - Blocks without icons, two space delimiter (2026-10-31), dwmblocksr `148ca90`.
 Everything up to and including the baseline was ported before this ledger existed.
-High-water mark: `7c2db2f` `Blocks without icons, two space delimiter` (the baseline; no rows yet)
-dwmblocks HEAD when last checked: `7c2db2f` `Blocks without icons, two space delimiter` (2026-11-02)
+High-water mark: `d522da6` `update skill file for syncing upstream: one commit line per tip of the high-water mark` (every row up to and including this one is decided)
+dwmblocks HEAD when last checked: `d522da6` `update skill file for syncing upstream: one commit line per tip of the high-water mark` (2026-12-05)
 Remaining: `0` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `ported` (the change carried over 1:1 to the matching
@@ -29,6 +29,7 @@ Skip reasons: `housekeeping`, `already in dwmblocksr`, `not applicable (rust)`,
 
 | # | Date | dwmblocks commit | Origin | Kind | Subject | Status | Handling | dwmblocksr commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-02 | `d522da6` | own | housekeeping | update skill file for syncing upstream: one commit line per tip of the high-water mark | skipped | as-is | - | housekeeping: only `.claude/skills/dwmblocks-upstream-sync/SKILL.md` |
 
 ## Special handling
 
