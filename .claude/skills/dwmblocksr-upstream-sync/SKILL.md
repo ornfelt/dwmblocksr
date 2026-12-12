@@ -7,7 +7,7 @@ argument-hint: "[empty means every remaining commit within the run budget, or: s
 
 # Sync dwmblocks commits into dwmblocksr
 
-dwmblocksr (`~/Code2/Rust/dwmblocksr`, branch `main`, remote `origin` =
+dwmblocksr (`~/dev/rs/dwmblocksr`, branch `main`, remote `origin` =
 `https://github.com/ornfelt/dwmblocksr`) is a Rust port of the user's dwmblocks fork. The
 **source** of this sync is that dwmblocks:
 
@@ -59,7 +59,7 @@ it (see "Flagged for dwmblocks") - the user fixes dwmblocks with its own tooling
 ## 1. Make sure both trees are ready
 
 ```bash
-cd ~/Code2/Rust/dwmblocksr
+cd ~/dev/rs/dwmblocksr
 git status --short             # must be clean before starting - otherwise stop and ask
 git -C ~/.config/dwmblocks log -1 --format='%h %cs %s' master    # the source's current HEAD
 ```
@@ -436,5 +436,5 @@ was done to `~/.config/dwmblocksr/config.toml` (updated, or what the user must a
 `pending` rows were added and which rows a rebuild changed. Include the checks run and their
 results, the dwmblocksr commits created, the new high-water mark and `upstream_info.txt`, and how
 many rows remain. Remind the user that the dwmblocksc sync (`/dwmblocksc-upstream-sync` in
-`~/Code2/C/dwmblocksc`) can now follow the rows decided in this run. If stopped on a question,
+`~/dev/c/dwmblocksc`) can now follow the rows decided in this run. If stopped on a question,
 name the commit it is waiting on.
